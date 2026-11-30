@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CodeMate - Website hỗ trợ sinh viên học lập trình Python với bài học, thực hành và góc kiến thức.">
+<title>CodeMate | Góc kiến thức Python</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#182235;--muted:#667085;--primary:#5b5ce2;--primary2:#7778f5;--line:#e6e9f2;--green:#16865b;--red:#d64242;--shadow:0 12px 35px rgba(28,39,80,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:10px 15px;background:var(--primary);color:#fff;font-weight:650}button:hover{filter:brightness(1.06)}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#eef0ff;color:#4546bd}.light{background:#f0f2f6;color:#344054}.danger{background:#fff0f0;color:#b42318}.small{padding:7px 11px;font-size:13px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:22px;font-weight:850;letter-spacing:-.7px;color:var(--primary)}.brand span{color:#182235}.navlinks{display:flex;gap:7px;flex-wrap:wrap}.navlinks a{text-decoration:none;color:#475467;padding:8px 11px;border-radius:9px;font-size:13px;font-weight:650}.navlinks a:hover{background:#f0f1ff;color:var(--primary)}
+main{max-width:1180px;margin:auto;padding:25px 22px 70px}.hero{background:linear-gradient(120deg,#25266f,#5b5ce2 65%,#8b7cf6);border-radius:24px;padding:44px;color:white;display:grid;grid-template-columns:1.4fr .8fr;gap:25px;align-items:center;box-shadow:var(--shadow)}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.12;margin:8px 0 14px}.hero p{max-width:650px;color:#e6e7ff}.hero .tag{font-size:12px;letter-spacing:1.5px;font-weight:800;color:#d7d7ff}.hero-art{font-size:110px;text-align:center;filter:drop-shadow(0 12px 15px #17184c66)}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.hero-actions button{background:#fff;color:#4546bd}.hero-actions .outline{background:#ffffff1c;color:#fff;border:1px solid #ffffff75}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 30px}.stat,.panel,.lesson-card,.exercise-card,.quiz-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px 20px}.stat b{font-size:25px;color:var(--primary);display:block}.stat span{font-size:13px;color:var(--muted)}
+section{margin-top:34px;scroll-margin-top:88px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:15px}.section-head h2{font-size:25px;margin:0;letter-spacing:-.5px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.panel{padding:22px}.grid2{display:grid;grid-template-columns:280px 1fr;gap:16px}.lesson-list{display:grid;gap:8px;align-content:start}.lesson-btn{text-align:left;background:#f4f5fa;color:#344054;border:1px solid transparent}.lesson-btn.active{background:#ededff;color:#4546bd;border-color:#c9caff}.lesson-content h3{margin-top:0}.lesson-content p{color:#475467}.lesson-content pre,.codebox{background:#151a2d;color:#e7eaff;padding:17px;border-radius:13px;overflow:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}.note{background:#f0f4ff;border-left:4px solid var(--primary);padding:12px 14px;border-radius:8px;color:#344054;margin:14px 0}
+.exercise-layout{display:grid;grid-template-columns:260px 1fr;gap:16px}.exercise-list{display:grid;gap:7px;align-content:start}.exercise-item{background:#f4f5fa;color:#344054;text-align:left;display:flex;justify-content:space-between;gap:8px}.exercise-item.active{background:#ededff;color:#4546bd}.done{color:var(--green);font-weight:800}.editor{width:100%;min-height:220px;resize:vertical;background:#151a2d;color:#e7eaff;border:0;border-radius:13px;padding:16px;font:13px/1.65 ui-monospace,Consolas,monospace;tab-size:4}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.output{background:#101525;color:#d8e0ff;border-radius:12px;min-height:60px;padding:14px;white-space:pre-wrap;font:13px/1.6 ui-monospace,Consolas,monospace}.output.good{border:1px solid #36a879}.output.bad{border:1px solid #db6868}.muted{color:var(--muted);font-size:13px}.quiz-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.progress{height:8px;background:#eceef5;border-radius:20px;overflow:hidden;margin:13px 0 20px}.progress>div{height:100%;background:linear-gradient(90deg,var(--primary),#a18bff);width:0;transition:width .2s}.answers{display:grid;gap:9px;margin:17px 0}.answer{background:#f5f6fa;color:#344054;text-align:left;border:1px solid var(--line)}.answer.selected{border-color:var(--primary);background:#efefff}.answer.correct{border-color:#28a36c;background:#eaf8f1}.answer.wrong{border-color:#d9534f;background:#fff0ef}.feedback{padding:12px;border-radius:10px;margin:12px 0;background:#f2f4f7}
+.chat{display:flex;flex-direction:column;min-height:580px;max-height:760px}.chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.chat-head-actions{display:flex;gap:8px;flex-wrap:wrap}.ai-config{background:#f8f9fd;border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:12px;display:grid;gap:10px}.ai-config-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ai-warn{background:#fff8eb;border-left:4px solid #e59326;padding:10px 12px;border-radius:8px;font-size:13px;color:#6c470b}.quick-prompts{display:flex;gap:7px;flex-wrap:wrap;padding:10px 0 4px}.chip{background:#f0f1ff;color:#4546bd;border:1px solid #d9dcff;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:650}.chat-log{flex:1;overflow:auto;padding:14px 2px;display:flex;flex-direction:column;gap:12px}.bubble{max-width:88%;padding:12px 15px;border-radius:15px;overflow-wrap:anywhere}.bubble.user{align-self:flex-end;background:#ededff;color:#34358e;border-bottom-right-radius:4px;white-space:pre-wrap}.bubble.ai{align-self:flex-start;background:#f1f3f7;color:#263247;border-bottom-left-radius:4px;white-space:normal}.bubble pre{white-space:pre-wrap;background:#171c2e;color:#e8eaff;padding:11px 13px;border-radius:9px;overflow:auto;margin:8px 0;font:13px/1.55 ui-monospace,Consolas,monospace}.bubble code{background:#e3e6f6;color:#2b2d7f;padding:2px 6px;border-radius:5px;font:13px ui-monospace,Consolas,monospace}.chat-form{display:flex;gap:9px;border-top:1px solid var(--line);padding-top:13px}.chat-form textarea{flex:1;resize:vertical;min-height:48px;max-height:120px;border:1px solid var(--line);border-radius:12px;padding:12px}.chat-foot{font-size:12px;color:var(--muted);margin-top:8px}.field{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}.footer{text-align:center;color:var(--muted);font-size:13px;padding:35px 10px 0}.hidden{display:none!important}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:30px}.hero-art{display:none}.grid2,.exercise-layout,.ai-config-grid{grid-template-columns:1fr}.lesson-list,.exercise-list{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{align-items:flex-start;flex-direction:column}.navlinks{width:100%}.navlinks a{padding:6px 8px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:21px}}
+@media(max-width:480px){main{padding:16px 12px 50px}.hero{border-radius:17px}.hero{padding:24px}.section-head h2{font-size:21px}.panel{padding:15px}.lesson-list,.exercise-list{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.chat{min-height:600px}.bubble{max-width:96%}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">Code<span>Mate</span> ✦</div><nav class="navlinks"><a href="#home">Trang chủ</a><a href="#lessons">Bài học</a><a href="#practice">Thực hành</a><a href="#quiz">Kiểm tra</a><a href="#assistant">Góc kiến thức</a></nav></div></header>
+<main>
+<section class="hero" id="home"><div><div class="tag">LEARN • PRACTICE • IMPROVE</div><h1>Học Python dễ dàng hơn cùng CodeMate</h1><p>Nền tảng hỗ trợ sinh viên học lập trình Python qua bài học ngắn gọn, bài tập thực hành, câu hỏi trắc nghiệm và trợ lý AI đồng hành.</p><div class="hero-actions"><button onclick="document.querySelector('#lessons').scrollIntoView()">Bắt đầu học</button><button class="outline" onclick="document.querySelector('#assistant').scrollIntoView()">Góc kiến thức</button></div></div><div class="hero-art">💻🐍</div></section>
+<div class="stats"><div class="stat"><b id="lessonStat">0/6</b><span>Bài học đã hoàn thành</span></div><div class="stat"><b id="exerciseStat">0/10</b><span>Bài thực hành hoàn thành</span></div><div class="stat"><b id="bestStat">--</b><span>Điểm kiểm tra cao nhất</span></div></div>
+
+<section id="lessons"><div class="section-head"><div><h2>📘 Bài học Python</h2><p>Chọn một chủ đề để xem nội dung, ví dụ và ghi nhớ kiến thức.</p></div></div><div class="grid2"><div class="panel lesson-list" id="lessonList"></div><article class="panel lesson-content" id="lessonContent"></article></div></section>
+
+<section id="practice"><div class="section-head"><div><h2>⌨️ Góc thực hành</h2><p>Viết và chạy Python ngay trong trình duyệt bằng Pyodide. Lần đầu cần Internet để tải môi trường Python.</p></div></div><div class="exercise-layout"><div class="panel exercise-list" id="exerciseList"></div><div class="panel"><div id="exerciseInfo"></div><textarea id="codeEditor" class="editor" spellcheck="false" aria-label="Trình soạn thảo Python"></textarea><div class="toolbar"><button id="runCode">▶ Chạy code</button><button class="secondary" id="checkCode">✓ Kiểm tra bài</button><button class="light" id="hintBtn">💡 Gợi ý</button><button class="light" id="solutionBtn">Xem lời giải</button><button class="light" id="resetCode">Đặt lại</button></div><div id="hintBox" class="note hidden"></div><div class="muted">Kết quả chạy:</div><div id="codeOutput" class="output">Chưa chạy chương trình.</div><div class="muted" style="margin-top:9px" id="checkMessage"></div><div class="muted" style="margin-top:8px">Lưu ý: bài được kiểm tra bằng bộ dữ liệu mẫu; hãy tự thử thêm các trường hợp khác để hiểu bài sâu hơn.</div></div></div></section>
+
+<section id="quiz"><div class="section-head"><div><h2>🧠 Kiểm tra nhanh</h2><p>20 câu trắc nghiệm Python, xáo trộn thứ tự mỗi lần làm.</p></div></div><div class="panel"><div id="quizIntro"><h3>Kiểm tra kiến thức của bạn</h3><p class="muted">Bài kiểm tra gồm 20 câu về biến, kiểu dữ liệu, toán tử, rẽ nhánh, vòng lặp, hàm, danh sách và sửa lỗi.</p><button id="startQuiz">Bắt đầu kiểm tra</button></div><div id="quizArea" class="hidden"><div class="quiz-top"><b id="questionCounter">Câu 1/20</b><span id="quizScore" class="muted">Đúng: 0</span></div><div class="progress"><div id="quizProgress"></div></div><h3 id="questionText"></h3><div id="answerList" class="answers"></div><div id="answerFeedback" class="feedback hidden"></div><div class="toolbar"><button id="nextQuestion" disabled>Câu tiếp theo →</button></div></div><div id="quizResult" class="hidden"></div></div></section>
+
+<section id="assistant">
+  <div class="section-head">
+    <div>
+      <h2>📚 Góc kiến thức Python</h2>
+      <p>Tổng hợp cú pháp, hàm và phương thức quan trọng thường dùng khi làm bài tập.</p>
+    </div>
+  </div>
+  <div class="panel knowledge-panel">
+    <div class="knowledge-tools">
+      <input id="knowledgeSearch" class="field" type="search" placeholder="🔎 Tìm cú pháp, hàm hoặc từ khóa...">
+      <div class="knowledge-tabs" id="knowledgeTabs" aria-label="Danh mục kiến thức">
+        <button class="chip active" data-category="all">Tất cả</button>
+        <button class="chip" data-category="basic">Cơ bản</button>
+        <button class="chip" data-category="condition">Điều kiện</button>
+        <button class="chip" data-category="loop">Vòng lặp</button>
+        <button class="chip" data-category="function">Hàm</button>
+        <button class="chip" data-category="list">List</button>
+        <button class="chip" data-category="string">Chuỗi</button>
+      </div>
+    </div>
+    <div id="knowledgeList" class="knowledge-grid"></div>
+    <div id="knowledgeEmpty" class="note hidden">Không tìm thấy kiến thức phù hợp. Thử từ khóa khác nhé!</div>
+    <div class="knowledge-tip">
+      <b>💡 Mẹo học nhanh:</b> Đọc cú pháp, xem ví dụ, sau đó tự gõ lại trong mục <b>Góc thực hành</b> để nhớ lâu hơn.
+    </div>
+  </div>
+</section>
+<style>
+.knowledge-panel{display:grid;gap:16px}
+.knowledge-tools{display:grid;gap:12px}
+.knowledge-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.knowledge-tabs .chip{cursor:pointer}
+.knowledge-tabs .chip.active{background:#4546bd;color:white;border-color:#4546bd}
+.knowledge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.knowledge-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;min-width:0}
+.knowledge-card h3{font-size:16px;margin:0 0 7px;color:#30327f}
+.knowledge-card p{margin:6px 0;color:#475467;font-size:13px}
+.knowledge-card pre{margin:10px 0 0;background:#151a2d;color:#e7eaff;padding:13px;border-radius:10px;overflow:auto;font:13px/1.6 ui-monospace,Consolas,monospace;white-space:pre}
+.knowledge-card .syntax-tag{font-size:11px;font-weight:750;color:#6264d9;text-transform:uppercase;letter-spacing:.5px}
+.knowledge-tip{background:#f0f4ff;border-left:4px solid var(--primary);padding:13px 15px;border-radius:9px;color:#344054;font-size:13px}
+@media(max-width:650px){.knowledge-grid{grid-template-columns:1fr}}
+</style>
+<div class="footer">© 2026 CodeMate — Học chủ động, thực hành thường xuyên, tiến bộ mỗi ngày.</div>
+</main>
+<script>
+// Nếu đã triển khai Cloudflare Worker, bạn có thể thay './api/chat' bên dưới bằng URL Worker của bạn, ví dụ:
+// 'https://codemate-ai.TEN-TAI-KHOAN.workers.dev/api/chat'
+const DEFAULT_AI_ENDPOINT = 'https://codemate-ai.ten-subdomain.workers.dev/api/chat';
+const SYSTEM_PROMPT = `Bạn là CodeMate AI Tutor, trợ lý dạy lập trình Python cho sinh viên Việt Nam.
+Hãy trả lời bằng tiếng Việt, thân thiện, dễ hiểu, phù hợp người mới học.
+Khi giải thích code: trình bày mục đích, giải thích từng dòng, ví dụ chạy thử.
+Khi người học gửi bài tập: ưu tiên gợi ý và hướng dẫn từng bước để người học tự làm; chỉ đưa lời giải đầy đủ khi họ yêu cầu rõ.
+Khi sửa lỗi: chỉ ra nguyên nhân, dòng có vấn đề và cách sửa. Không bịa kết quả chạy code.
+Trả lời có cấu trúc, vừa đủ, khuyến khích người học tự thực hành.`;
+
+const lessons=[
+{title:"1. Làm quen với Python",desc:"Python là ngôn ngữ lập trình có cú pháp dễ đọc, thường được dùng trong giáo dục, phát triển phần mềm, phân tích dữ liệu và trí tuệ nhân tạo.",body:"Python là ngôn ngữ thông dịch. Chương trình được viết trong tệp có phần mở rộng .py. Lệnh print() dùng để hiển thị dữ liệu ra màn hình.",code:"print('Xin chào Python!')\nprint('Chào mừng bạn đến với CodeMate')",tip:"Hãy nhớ: Python phân biệt chữ hoa và chữ thường. print khác Print."},
+{title:"2. Biến và kiểu dữ liệu",desc:"Biến dùng để lưu trữ dữ liệu trong chương trình. Python tự xác định kiểu dữ liệu dựa trên giá trị được gán.",body:"Các kiểu dữ liệu cơ bản gồm int (số nguyên), float (số thực), str (chuỗi ký tự), bool (đúng/sai). Dùng type() để xem kiểu dữ liệu.",code:"ten = 'An'\ntuoi = 20\nchieu_cao = 1.68\nsinh_vien = True\nprint(ten, tuoi)\nprint(type(chieu_cao))",tip:"Tên biến nên có ý nghĩa, không bắt đầu bằng chữ số và không chứa khoảng trắng."},
+{title:"3. Toán tử trong Python",desc:"Toán tử thực hiện phép tính hoặc so sánh giữa các giá trị.",body:"Toán tử số học: +, -, *, /, //, %, **. Toán tử so sánh: ==, !=, >, <, >=, <=. Kết quả phép so sánh là True hoặc False.",code:"a = 10\nb = 3\nprint(a + b)\nprint(a // b)\nprint(a % b)\nprint(a > b)",tip:"Phân biệt = (gán giá trị) và == (so sánh bằng)."},
+{title:"4. Câu lệnh điều kiện",desc:"Câu lệnh if, elif, else giúp chương trình lựa chọn hành động dựa trên điều kiện.",body:"Điều kiện phải cho kết quả True hoặc False. Python dùng dấu hai chấm sau if/elif/else và thụt lề để xác định khối lệnh.",code:"diem = 8\nif diem >= 8:\n    print('Giỏi')\nelif diem >= 5:\n    print('Đạt')\nelse:\n    print('Chưa đạt')",tip:"Các dòng thuộc cùng một khối lệnh phải thụt lề thống nhất, thường dùng 4 dấu cách."},
+{title:"5. Vòng lặp",desc:"Vòng lặp giúp thực hiện một nhóm lệnh nhiều lần. Python thường sử dụng for và while.",body:"for thường duyệt qua một dãy giá trị. range(n) tạo dãy từ 0 đến n-1. while lặp khi điều kiện còn đúng.",code:"for i in range(1, 6):\n    print(i)\n\ndem = 1\nwhile dem <= 3:\n    print('Lần', dem)\n    dem += 1",tip:"Khi dùng while, cần cập nhật biến điều khiển để tránh lặp vô hạn."},
+{title:"6. Hàm và danh sách",desc:"Hàm giúp chia chương trình thành các phần có thể tái sử dụng. Danh sách dùng để lưu nhiều phần tử.",body:"Dùng def để định nghĩa hàm và return để trả kết quả. List được tạo bằng dấu ngoặc vuông [], có thể truy cập phần tử bằng chỉ số bắt đầu từ 0.",code:"def tong(a, b):\n    return a + b\n\nso = [2, 4, 6, 8]\nprint(tong(3, 5))\nprint(so[0])\nprint(len(so))",tip:"Hãy thử thay đổi tham số hàm và phần tử danh sách để quan sát kết quả."}
+];
+let completedLessons=JSON.parse(localStorage.getItem('cm_lessons')||'[]');
+function renderLessons(){const list=document.getElementById('lessonList');list.innerHTML='';lessons.forEach((l,i)=>{const b=document.createElement('button');b.className='lesson-btn';b.innerHTML=(completedLessons.includes(i)?'✓ ':'')+l.title;b.onclick=()=>showLesson(i);list.appendChild(b)});showLesson(0);updateStats()}
+function showLesson(i){document.querySelectorAll('.lesson-btn').forEach((b,j)=>b.classList.toggle('active',i===j));const l=lessons[i];document.getElementById('lessonContent').innerHTML=`<h3>${l.title}</h3><p>${l.desc}</p><p>${l.body}</p><pre>${escapeHtml(l.code.replaceAll('\\\n','\n'))}</pre><div class="note">💡 ${l.tip}</div><div class="toolbar"><button onclick="markLesson(${i})">${completedLessons.includes(i)?'Đã hoàn thành ✓':'Đánh dấu đã học'}</button></div>`}
+function markLesson(i){if(!completedLessons.includes(i)){completedLessons.push(i);localStorage.setItem('cm_lessons',JSON.stringify(completedLessons));renderLessons();showLesson(i)}}
+function escapeHtml(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+
+const exercises=[
+{title:"Kiểm tra chẵn lẻ",desc:"Nhập một số nguyên n. In ra 'Chan' nếu n chẵn, ngược lại in 'Le'.",starter:"n = 8\n# Viet code cua ban o day\n",hint:"Dùng phép chia lấy dư %. Nếu n % 2 == 0 thì n là số chẵn.",solution:"n = 8\nif n % 2 == 0:\n    print('Chan')\nelse:\n    print('Le')",expected:"Chan",test:"n = 8"},
+{title:"Tính tổng hai số",desc:"Cho hai số a và b. Tính và in tổng của chúng.",starter:"a = 12\nb = 8\n# Tinh tong va in ket qua\n",hint:"Tạo biến tong = a + b, sau đó dùng print(tong).",solution:"a = 12\nb = 8\nprint(a + b)",expected:"20"},
+{title:"Tìm số lớn nhất",desc:"Cho ba số a, b, c. In ra số lớn nhất.",starter:"a = 12\nb = 25\nc = 9\n# Tim so lon nhat\n",hint:"Có thể dùng hàm max(a, b, c) hoặc câu lệnh if.",solution:"a = 12\nb = 25\nc = 9\nprint(max(a, b, c))",expected:"25"},
+{title:"Tính tổng từ 1 đến n",desc:"Cho n = 5. Dùng vòng lặp tính tổng 1 + 2 + ... + n.",starter:"n = 5\ntong = 0\n# Viet vong lap for\n",hint:"Dùng for i in range(1, n + 1), mỗi vòng cộng i vào tong.",solution:"n = 5\ntong = 0\nfor i in range(1, n + 1):\n    tong += i\nprint(tong)",expected:"15"},
+{title:"Tính giai thừa",desc:"Cho n = 5. Tính n! = 1 × 2 × ... × n.",starter:"n = 5\nkq = 1\n# Viet vong lap tinh giai thua\n",hint:"Khởi tạo kq = 1, lặp i từ 1 đến n rồi nhân kq với i.",solution:"n = 5\nkq = 1\nfor i in range(1, n + 1):\n    kq *= i\nprint(kq)",expected:"120"},
+{title:"Kiểm tra số nguyên tố",desc:"Cho n = 17. In 'La so nguyen to' nếu n là số nguyên tố, ngược lại in 'Khong phai'.",starter:"n = 17\n# Kiem tra so nguyen to\n",hint:"Số nguyên tố lớn hơn 1 và không chia hết cho số nào từ 2 đến căn bậc hai của n.",solution:"n = 17\nla_snt = n > 1\nfor i in range(2, int(n ** 0.5) + 1):\n    if n % i == 0:\n        la_snt = False\n        break\nprint('La so nguyen to' if la_snt else 'Khong phai')",expected:"La so nguyen to"},
+{title:"Bảng cửu chương",desc:"In bảng nhân 5 từ 1 đến 10, mỗi dòng theo dạng 5 x 1 = 5.",starter:"n = 5\n# In bang cuu chuong\n",hint:"Dùng for i in range(1, 11) và print(f'{n} x {i} = {n*i}').",solution:"n = 5\nfor i in range(1, 11):\n    print(f'{n} x {i} = {n * i}')",expected:"5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50"},
+{title:"Viết hàm tính tổng",desc:"Viết hàm tong(a, b) trả về tổng hai số. Gọi hàm với 4 và 6 rồi in kết quả.",starter:"def tong(a, b):\n    # Hoan thanh ham\n    pass\n\nprint(tong(4, 6))",hint:"Trong thân hàm dùng return a + b. Thay pass bằng câu lệnh trả về.",solution:"def tong(a, b):\n    return a + b\n\nprint(tong(4, 6))",expected:"10"},
+{title:"Tìm giá trị lớn nhất trong list",desc:"Cho danh sách ds = [3, 9, 2, 15, 6]. In ra phần tử lớn nhất.",starter:"ds = [3, 9, 2, 15, 6]\n# Tim phan tu lon nhat\n",hint:"Dùng hàm max(ds) để lấy giá trị lớn nhất.",solution:"ds = [3, 9, 2, 15, 6]\nprint(max(ds))",expected:"15"},
+{title:"Đếm số chẵn trong list",desc:"Cho ds = [1, 2, 4, 7, 8, 9]. Đếm và in số lượng phần tử chẵn.",starter:"ds = [1, 2, 4, 7, 8, 9]\ndem = 0\n# Dem cac so chan\n",hint:"Duyệt từng x trong ds. Nếu x % 2 == 0 thì tăng dem lên 1.",solution:"ds = [1, 2, 4, 7, 8, 9]\ndem = 0\nfor x in ds:\n    if x % 2 == 0:\n        dem += 1\nprint(dem)",expected:"3"}
+];
+let currentExercise=0,pyodide=null,pyLoading=null,completedExercises=JSON.parse(localStorage.getItem('cm_exercises')||'[]');
+function renderExercises(){const list=document.getElementById('exerciseList');list.innerHTML='';exercises.forEach((e,i)=>{const b=document.createElement('button');b.className='exercise-item';b.innerHTML=`<span>${i+1}. ${e.title}</span><span class="${completedExercises.includes(i)?'done':''}">${completedExercises.includes(i)?'✓':''}</span>`;b.onclick=()=>showExercise(i);list.appendChild(b)});showExercise(0);updateStats()}
+function showExercise(i){currentExercise=i;document.querySelectorAll('.exercise-item').forEach((b,j)=>b.classList.toggle('active',i===j));const e=exercises[i];document.getElementById('exerciseInfo').innerHTML=`<h3>Bài ${i+1}: ${e.title}</h3><p>${e.desc}</p>`;document.getElementById('codeEditor').value=e.starter;document.getElementById('hintBox').classList.add('hidden');document.getElementById('codeOutput').textContent='Chưa chạy chương trình.';document.getElementById('codeOutput').className='output';document.getElementById('checkMessage').textContent='';}
+async function loadPython(){if(pyodide)return pyodide;if(pyLoading)return pyLoading;document.getElementById('codeOutput').textContent='Đang tải môi trường Python lần đầu...';pyLoading=(async()=>{if(!window.loadPyodide){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';s.onload=resolve;s.onerror=()=>reject(new Error('Không tải được Pyodide. Hãy kiểm tra Internet.'));document.head.appendChild(s)})}pyodide=await loadPyodide();return pyodide})();try{return await pyLoading}catch(e){pyLoading=null;throw e}}
+async function runPython(){const out=document.getElementById('codeOutput');out.className='output';out.textContent='Đang chạy...';try{const py=await loadPython();const code=document.getElementById('codeEditor').value;py.setStdout({batched:s=>{window.__cmOutput=(window.__cmOutput||'')+s}});py.setStderr({batched:s=>{window.__cmError=(window.__cmError||'')+s}});window.__cmOutput='';window.__cmError='';await py.runPythonAsync(code);const result=(window.__cmOutput||'')+(window.__cmError?'\n'+window.__cmError:'');out.textContent=result.trim()||'(Chương trình chạy xong nhưng không có nội dung in ra.)';out.dataset.result=(window.__cmOutput||'').trim();}catch(e){out.textContent='Lỗi: '+e.message;out.dataset.result='';out.className='output bad'}}
+document.getElementById('runCode').onclick=runPython;
+document.getElementById('checkCode').onclick=async()=>{await runPython();const result=document.getElementById('codeOutput').dataset.result||'';const expected=exercises[currentExercise].expected;const msg=document.getElementById('checkMessage');if(result.trim()===expected.trim()){msg.textContent='🎉 Chính xác! Bạn đã hoàn thành bài tập.';msg.style.color='var(--green)';if(!completedExercises.includes(currentExercise)){completedExercises.push(currentExercise);localStorage.setItem('cm_exercises',JSON.stringify(completedExercises));renderExercises();showExercise(currentExercise)}}else{msg.textContent='Chưa đúng với kết quả mẫu. Hãy xem lại yêu cầu, gợi ý và thử sửa code nhé.';msg.style.color='var(--red)'}};
+document.getElementById('hintBtn').onclick=()=>{const h=document.getElementById('hintBox');h.textContent='💡 Gợi ý: '+exercises[currentExercise].hint;h.classList.toggle('hidden')};
+document.getElementById('solutionBtn').onclick=()=>{if(confirm('Bạn nên tự làm trước. Bạn có muốn xem lời giải tham khảo không?'))document.getElementById('codeEditor').value=exercises[currentExercise].solution};
+document.getElementById('resetCode').onclick=()=>{document.getElementById('codeEditor').value=exercises[currentExercise].starter;document.getElementById('checkMessage').textContent=''};
+function updateStats(){document.getElementById('lessonStat').textContent=`${completedLessons.length}/6`;document.getElementById('exerciseStat').textContent=`${completedExercises.length}/10`;const best=localStorage.getItem('cm_best');document.getElementById('bestStat').textContent=best===null?'--':best+'/20'}
+
+const questions=[
+['Hàm nào dùng để in dữ liệu ra màn hình?',['input()','print()','type()','len()'],1,'print() dùng để hiển thị dữ liệu.'],
+['Kiểu dữ liệu của giá trị 12 là gì?',['str','float','int','bool'],2,'12 là số nguyên nên có kiểu int.'],
+['Kết quả của type("Hello") là gì?',['int','str','float','bool'],1,'Chuỗi ký tự đặt trong dấu nháy có kiểu str.'],
+['Giá trị nào thuộc kiểu bool?',['"True"','1','True','"False"'],2,'True không có dấu nháy là giá trị boolean.'],
+['Toán tử nào dùng để lấy phần dư?',['/','//','%','**'],2,'% là phép chia lấy dư.'],
+['Kết quả của 7 // 2 là bao nhiêu?',['3','3.5','4','1'],0,'// là phép chia lấy phần nguyên.'],
+['Câu lệnh nào kiểm tra điều kiện?',['for','if','def','print'],1,'if dùng để thực hiện rẽ nhánh theo điều kiện.'],
+['Từ khóa nào dùng cho trường hợp còn lại?',['then','otherwise','else','case'],2,'else thực hiện khi các điều kiện trước đó không đúng.'],
+['Kết quả của biểu thức 5 > 3 là gì?',['5','3','True','False'],2,'5 lớn hơn 3 nên biểu thức trả về True.'],
+['range(5) tạo ra dãy nào?',['1,2,3,4,5','0,1,2,3,4','0,1,2,3,4,5','5'],1,'range(5) bắt đầu từ 0 và dừng trước 5.'],
+['Vòng lặp nào thường dùng để duyệt danh sách?',['for','if','def','return'],0,'for có thể duyệt lần lượt từng phần tử trong danh sách.'],
+['Lệnh break có tác dụng gì?',['Bỏ qua một vòng','Thoát khỏi vòng lặp','Tạo hàm','In dữ liệu'],1,'break kết thúc vòng lặp gần nhất.'],
+['Từ khóa nào dùng để định nghĩa hàm?',['func','function','def','make'],2,'Python sử dụng def để định nghĩa hàm.'],
+['Lệnh return dùng để làm gì?',['Lặp lại','Trả kết quả từ hàm','Nhập dữ liệu','Khai báo list'],1,'return trả về giá trị của hàm.'],
+['Cách khai báo danh sách đúng là gì?',['(1,2,3)','{1,2,3}','[1,2,3]','<1,2,3>'],2,'Danh sách list được tạo bằng dấu ngoặc vuông.'],
+['Chỉ số của phần tử đầu tiên trong list là bao nhiêu?',['1','-1','0','2'],2,'Python đánh chỉ số danh sách từ 0.'],
+['len([2,4,6]) trả về kết quả nào?',['2','3','4','6'],1,'len() trả về số lượng phần tử.'],
+['Lỗi nào xảy ra khi dùng biến chưa được định nghĩa?',['NameError','TypeError','IndexError','ValueError'],0,'NameError thường xuất hiện khi tên biến chưa được khai báo.'],
+['Đoạn code if x = 5: bị lỗi vì sao?',['Thiếu print','Phải dùng == để so sánh','Sai kiểu dữ liệu','Thiếu else'],1,'Dùng == để so sánh; dấu = là phép gán.'],
+['Trong Python, thụt lề có vai trò gì?',['Chỉ để trang trí','Xác định khối lệnh','Đặt tên biến','Kết thúc chương trình'],1,'Thụt lề xác định các câu lệnh thuộc cùng một khối.']
+];
+let quizOrder=[],qIndex=0,score=0,answered=false,wrongQuestions=[];
+function startQuiz(){quizOrder=questions.map((_,i)=>i).sort(()=>Math.random()-.5);qIndex=0;score=0;answered=false;wrongQuestions=[];document.getElementById('quizIntro').classList.add('hidden');document.getElementById('quizResult').classList.add('hidden');document.getElementById('quizArea').classList.remove('hidden');renderQuestion()}
+function renderQuestion(){answered=false;const q=questions[quizOrder[qIndex]];document.getElementById('questionCounter').textContent=`Câu ${qIndex+1}/20`;document.getElementById('quizScore').textContent='Đúng: '+score;document.getElementById('quizProgress').style.width=(qIndex/20*100)+'%';document.getElementById('questionText').textContent=q[0];const a=document.getElementById('answerList');a.innerHTML='';q[1].forEach((v,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>chooseAnswer(i);a.appendChild(b)});document.getElementById('answerFeedback').classList.add('hidden');document.getElementById('nextQuestion').disabled=true;document.getElementById('nextQuestion').textContent=qIndex===19?'Xem kết quả':'Câu tiếp theo →'}
+function chooseAnswer(i){if(answered)return;answered=true;const q=questions[quizOrder[qIndex]],correct=q[2];document.querySelectorAll('.answer').forEach((b,j)=>{if(j===correct)b.classList.add('correct');else if(j===i)b.classList.add('wrong');b.disabled=true});const fb=document.getElementById('answerFeedback');fb.classList.remove('hidden');if(i===correct){score++;fb.textContent='✓ Chính xác! '+q[3]}else{wrongQuestions.push({q:q[0],your:q[1][i],correct:q[1][correct],why:q[3]});fb.textContent='✗ Chưa đúng. Đáp án đúng: '+q[1][correct]+'. '+q[3]}document.getElementById('quizScore').textContent='Đúng: '+score;document.getElementById('nextQuestion').disabled=false}
+document.getElementById('startQuiz').onclick=startQuiz;document.getElementById('nextQuestion').onclick=()=>{if(qIndex<19){qIndex++;renderQuestion()}else showQuizResult()};
+function showQuizResult(){document.getElementById('quizArea').classList.add('hidden');const r=document.getElementById('quizResult');r.classList.remove('hidden');const old=Number(localStorage.getItem('cm_best')||0);if(score>old)localStorage.setItem('cm_best',score);updateStats();let review=wrongQuestions.length?'<h3>📌 Câu cần xem lại</h3>'+wrongQuestions.map((w,i)=>`<div class="note"><b>${i+1}. ${escapeHtml(w.q)}</b><br>Đáp án của bạn: ${escapeHtml(w.your)}<br>Đáp án đúng: <b>${escapeHtml(w.correct)}</b><br>${escapeHtml(w.why)}</div>`).join(''):'<div class="note">Tuyệt vời! Bạn đã trả lời đúng tất cả câu hỏi.</div>';r.innerHTML=`<h2>Kết quả: ${score}/20 câu đúng (${score*5}%)</h2><p>${score>=16?'Rất tốt! Bạn nắm kiến thức khá vững.':score>=10?'Khá tốt! Hãy ôn lại những phần còn nhầm lẫn.':'Bạn nên xem lại bài học và luyện tập thêm nhé.'}</p>${review}<div class="toolbar"><button onclick="startQuiz()">Làm lại bài kiểm tra</button></div>`}
+
+// ====== GÓC KIẾN THỨC PYTHON ======
+const knowledgeItems = [
+  {category:'basic',tag:'Cơ bản',title:'In dữ liệu với print()',desc:'Hiển thị chữ, số hoặc giá trị biến ra màn hình.',code:`print("Xin chào")\nten = "An"\ntuoi = 20\nprint(ten, tuoi)` ,keywords:'print in màn hình xuất dữ liệu'},
+  {category:'basic',tag:'Cơ bản',title:'Nhập dữ liệu với input()',desc:'Nhận dữ liệu người dùng nhập. input() luôn trả về chuỗi str.',code:`ten = input("Nhập tên: ")\ntuoi = int(input("Nhập tuổi: "))\nprint(ten, tuoi)`,keywords:'input nhập dữ liệu int float'},
+  {category:'basic',tag:'Cơ bản',title:'Ép kiểu dữ liệu',desc:'Chuyển dữ liệu sang kiểu số nguyên, số thực hoặc chuỗi.',code:`a = int("12")\nb = float("3.5")\nc = str(100)\nprint(a, b, c)`,keywords:'int float str chuyển kiểu'},
+  {category:'basic',tag:'Cơ bản',title:'Các hàm kiểm tra kiểu và độ dài',desc:'type() xem kiểu dữ liệu; len() đếm số phần tử hoặc ký tự.',code:`x = [2, 4, 6]\nprint(type(x))\nprint(len(x))`,keywords:'type len kiểu dữ liệu độ dài'},
+  {category:'condition',tag:'Điều kiện',title:'if – elif – else',desc:'Rẽ nhánh chương trình tùy theo điều kiện đúng hoặc sai.',code:`diem = 8\nif diem >= 8:\n    print("Giỏi")\nelif diem >= 5:\n    print("Đạt")\nelse:\n    print("Chưa đạt")`,keywords:'if elif else điều kiện rẽ nhánh'},
+  {category:'condition',tag:'Điều kiện',title:'Toán tử so sánh và logic',desc:'So sánh giá trị và kết hợp nhiều điều kiện.',code:`a == b   # bằng nhau\na != b   # khác nhau\na >= b   # lớn hơn hoặc bằng\n\n# and: và, or: hoặc, not: phủ định\nif tuoi >= 18 and co_the:\n    print("Thỏa điều kiện")`,keywords:'== != > < >= <= and or not so sánh'},
+  {category:'loop',tag:'Vòng lặp',title:'Vòng lặp for và range()',desc:'Lặp theo dãy số. range(1, 6) tạo các số từ 1 đến 5.',code:`for i in range(1, 6):\n    print(i)\n\n# range(start, stop, step)\nfor i in range(0, 10, 2):\n    print(i)`,keywords:'for range vòng lặp lặp số'},
+  {category:'loop',tag:'Vòng lặp',title:'Vòng lặp while',desc:'Lặp khi điều kiện còn đúng; nhớ cập nhật biến để tránh lặp vô hạn.',code:`dem = 1\nwhile dem <= 5:\n    print(dem)\n    dem += 1`,keywords:'while điều kiện lặp'},
+  {category:'loop',tag:'Vòng lặp',title:'break và continue',desc:'break thoát vòng lặp; continue bỏ qua phần còn lại của lượt lặp hiện tại.',code:`for i in range(1, 6):\n    if i == 3:\n        continue\n    if i == 5:\n        break\n    print(i)`,keywords:'break continue thoát bỏ qua vòng lặp'},
+  {category:'function',tag:'Hàm',title:'Định nghĩa hàm bằng def',desc:'Đóng gói một nhóm lệnh để có thể gọi và tái sử dụng.',code:`def chao(ten):\n    print("Xin chào", ten)\n\nchao("An")`,keywords:'def khai báo định nghĩa hàm'},
+  {category:'function',tag:'Hàm',title:'Tham số và return',desc:'Tham số nhận dữ liệu đầu vào; return trả kết quả về nơi gọi hàm.',code:`def tong(a, b):\n    return a + b\n\nket_qua = tong(4, 6)\nprint(ket_qua)`,keywords:'tham số đối số return trả về kết quả'},
+  {category:'function',tag:'Hàm',title:'Một số hàm dựng sẵn hữu ích',desc:'Các hàm thường gặp khi giải bài tập cơ bản.',code:`so = [3, 8, 2, 10]\nprint(len(so))  # số phần tử\nprint(max(so))  # lớn nhất\nprint(min(so))  # nhỏ nhất\nprint(sum(so))  # tổng\nprint(abs(-5))  # giá trị tuyệt đối`,keywords:'len max min sum abs hàm dựng sẵn'},
+  {category:'list',tag:'List',title:'Tạo list và truy cập phần tử',desc:'List lưu nhiều giá trị; chỉ số bắt đầu từ 0, chỉ số -1 là phần tử cuối.',code:`ds = [10, 20, 30, 40]\nprint(ds[0])\nprint(ds[-1])`,keywords:'list danh sách chỉ số index'},
+  {category:'list',tag:'List',title:'Thêm, xóa và sắp xếp list',desc:'Các phương thức phổ biến để thay đổi danh sách.',code:`ds = [3, 1, 2]\nds.append(4)      # thêm cuối\nds.insert(0, 9)   # chèn tại vị trí\nds.remove(1)      # xóa giá trị 1\nds.sort()         # sắp xếp tăng dần\nprint(ds)`,keywords:'append insert remove pop sort reverse list'},
+  {category:'list',tag:'List',title:'Duyệt list và enumerate()',desc:'Duyệt từng phần tử; enumerate() lấy cả vị trí và giá trị.',code:`ds = ["An", "Bình", "Chi"]\nfor ten in ds:\n    print(ten)\n\nfor i, ten in enumerate(ds):\n    print(i, ten)`,keywords:'duyệt list for enumerate vị trí'},
+  {category:'string',tag:'Chuỗi',title:'Thao tác chuỗi cơ bản',desc:'Chuỗi có thể nối, đổi chữ hoa/thường và loại bỏ khoảng trắng thừa.',code:`s = "  Python  "\nprint(s.strip())\nprint(s.lower())\nprint(s.upper())\nprint(s.replace("Py", "My"))`,keywords:'str chuỗi strip lower upper replace'},
+  {category:'string',tag:'Chuỗi',title:'Tách và nối chuỗi',desc:'split() tách chuỗi thành list; join() nối các phần tử thành chuỗi.',code:`dong = "An,Binh,Chi"\nds = dong.split(",")\nprint(ds)\n\nket_qua = " - ".join(ds)\nprint(ket_qua)`,keywords:'split join tách nối chuỗi'},
+  {category:'string',tag:'Chuỗi',title:'f-string định dạng chuỗi',desc:'Chèn giá trị biến trực tiếp vào chuỗi bằng tiền tố f.',code:`ten = "An"\ndiem = 8.5\nprint(f"{ten} đạt {diem} điểm")`,keywords:'f-string format định dạng chuỗi'}
+];
+
+function renderKnowledge(){
+  const query = (document.getElementById('knowledgeSearch').value || '').trim().toLowerCase();
+  const active = document.querySelector('#knowledgeTabs .chip.active')?.dataset.category || 'all';
+  const filtered = knowledgeItems.filter(item =>
+    (active === 'all' || item.category === active) &&
+    (item.title + ' ' + item.desc + ' ' + item.code + ' ' + item.keywords).toLowerCase().includes(query)
+  );
+  const list = document.getElementById('knowledgeList');
+  list.innerHTML = filtered.map(item => `
+    <article class="knowledge-card">
+      <div class="syntax-tag">${item.tag}</div>
+      <h3>${item.title}</h3>
+      <p>${item.desc}</p>
+      <pre>${escapeHtml(item.code)}</pre>
+    </article>`).join('');
+  document.getElementById('knowledgeEmpty').classList.toggle('hidden', filtered.length !== 0);
+}
+document.getElementById('knowledgeSearch').addEventListener('input', renderKnowledge);
+document.querySelectorAll('#knowledgeTabs .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#knowledgeTabs .chip').forEach(chip => chip.classList.remove('active'));
+    btn.classList.add('active');
+    renderKnowledge();
+  });
+});
+renderKnowledge();
+
+renderLessons();renderExercises();updateStats();
+</script>
+</body>
+</html>
